@@ -12,17 +12,17 @@
     <link
       rel="stylesheet"
       href="/vertical.css"
-      media="(orientation: landscape)"
+      media="(orientation: landscape) and (min-height: 22em)"
       id="layout-stylesheet"
     />
     <link
       rel="stylesheet"
       href="/chinese-horizontal.css"
-      media="(orientation: portrait)"
+      media="not all and (orientation: landscape) and (min-height: 22em)"
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/katsuji@2.0.5/dist/katsuji.css"
+      href="https://cdn.jsdelivr.net/npm/katsuji@3.1.0/dist/katsuji.css"
     />
   </head>
   <body>
@@ -45,6 +45,18 @@
       </p>
 
 
+      <div class="separator">二〇二六年十二月</div>
+
+      <a href="/chinese/guangyun/">
+        <h3>廣韻靜嘉堂藏本<span class="file-extension">.html</span></h3>
+        <p class="author">陈彭年等，傅若辰</p>
+        <p>
+          北宋陈彭年等人奉诏，依据《切韵》《唐韵》等韵书修成《广韵》，凡五卷，分二百零六韵。日本静嘉堂文库所藏为南宋孝宗朝初期刻本，五卷分装五册。
+        </p>
+      </a>
+      <p class="info book-date">
+        <time datetime="1008-01-02">撰于一〇〇八年一月二日</time><time datetime="2026-12-17">重排于二〇二六年十二月十七日</time>
+      </p>
 
       <div class="separator">二〇二六年十月</div>
 
@@ -60,7 +72,7 @@
       <p class="info">上次更新于二〇二六年十月二日</p>
 
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/katsuji@2.0.6/dist/katsuji.js"></script>
-    <script src="/chinese/katsuji-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katsuji@3.1.0/dist/katsuji.js"></script>
+    <script src="/chinese/katsuji-init.js?v=3.1.0"></script>
   </body>
 </html>

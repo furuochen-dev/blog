@@ -1,13 +1,13 @@
 /*
- * 中文横排（portrait）独立样式，不依赖 styles.css。
+ * 中文横排（竖屏或高度不足）独立样式，不依赖 styles.css。
  * 字阶：站名 > 篇名 > 正文 > 元信息；间距在 nav / hr / separator。
  */
 @import url("https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@200..900&display=swap");
 
 html {
   height: 100%;
-  /* So p/li { font-size: 1rem } matches the intended body size (not UA 16px). */
-  font-size: 18px;
+  /* 默认 17px，随浏览器首选字号缩放。 */
+  font-size: 106.25%;
 }
 
 body {
@@ -30,8 +30,8 @@ body {
   margin: 0 auto;
   padding: 1.25rem;
   padding-top: 1.5rem;
-  width: min(36em, 100%);
-  width: round(down, min(36em, 100vw - 2.5rem), 1em);
+  width: min(36em, 100% - 2.5rem);
+  width: round(down, min(36em, 100% - 2.5rem), 1em);
   text-align: center;
 }
 
@@ -144,6 +144,15 @@ p.description {
   margin: 0.75em 0;
   padding: 0;
   color: #999;
+}
+.book-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1em;
+  justify-content: center;
+}
+.book-date > * {
+  white-space: nowrap;
 }
 
 img {

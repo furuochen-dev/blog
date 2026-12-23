@@ -1,6 +1,6 @@
 /*!
  * Giscus theme — Chinese landscape (vertical-rl).
- * Matches vertical.css: font-size 2vh, upright CJK, column band.
+ * Matches the upright CJK text and reading column in vertical.css.
  *
  * Flex note (vertical-rl):
  *   column = stack on block axis = right→left columns (reactions | comments)
@@ -8,6 +8,11 @@
  */
 @import url("https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@200..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap&text=%EF%BC%9A%EF%BC%9B");
+
+html {
+  /* A full column leaves 27em inside the frame after its two margins. */
+  font-size: clamp(100%, 100vh / 27, 125%);
+}
 
 html,
 body {
@@ -17,13 +22,6 @@ body {
   text-orientation: upright;
   font-feature-settings: "vert" 1, "vrt2" 1;
   font-family: "Hina Mincho", "LXGW WenKai TC", "Noto Serif TC", serif;
-  /*
-   * Fallback only (giscus-init.js overwrites with parent computed px).
-   * Inside the iframe, `vh` is the iframe height — not the page.
-   * Parent body is 2vh and the frame is forced to 56vh, so
-   * page 2vh ≡ iframe (100vh * 2 / 56).
-   */
-  font-size: calc(100vh * 2 / 56);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   background: #fff;

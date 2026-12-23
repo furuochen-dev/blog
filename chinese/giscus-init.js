@@ -1,12 +1,12 @@
 /**
  * Inject Giscus; theme is a normal https URL (never data: — that hits URI_TOO_LONG).
- * Landscape → vertical theme; portrait → horizontal theme.
+ * Use the same media query as the article, including short landscape windows.
  * Type size is handled inside those CSS files (not parent-computed injection).
  */
 (function () {
   var ORIGIN = "https://giscus.app";
   /* Bump when theme CSS changes so giscus/browsers do not keep a stale sheet */
-  var THEME_VER = "20261009y";
+  var THEME_VER = "20261222";
   var THEME_V =
     "https://furuochen.com/giscus-blog-zh-vertical.css?v=" + THEME_VER;
   var THEME_H =
@@ -17,10 +17,10 @@
     return;
   }
 
+  var mql = window.matchMedia(document.getElementById("layout-stylesheet").media);
+
   function themeUrl() {
-    return window.matchMedia("(orientation: landscape)").matches
-      ? THEME_V
-      : THEME_H;
+    return mql.matches ? THEME_V : THEME_H;
   }
 
   function setTheme(theme) {
@@ -58,7 +58,6 @@
     if (event.data && event.data.giscus) sync();
   });
 
-  var mql = window.matchMedia("(orientation: landscape)");
   if (mql.addEventListener) {
     mql.addEventListener("change", sync);
   } else if (mql.addListener) {
